@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import ast; import glob; errors=[]; [errors.append\\(f''{f}: {e}''\\) for f in glob.glob\\(''**/*.py'', recursive=True\\) for e in [None] if not \\(lambda: \\(ast.parse\\(open\\(f, encoding=''utf-8''\\).read\\(\\)\\), True\\)\\)\\(\\)[1]] or print\\(''All files parse OK''\\)\")",
+      "Bash(python -m py_compile config.py)",
+      "Bash(python -m venv venv)",
+      "Bash(source venv/Scripts/activate)",
+      "Bash(pip install:*)"
+    ]
+  }
+}

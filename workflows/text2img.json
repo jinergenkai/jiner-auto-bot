@@ -1,0 +1,88 @@
+{
+  "3": {
+    "class_type": "KSampler",
+    "_meta": { "title": "KSampler" },
+    "inputs": {
+      "model": ["10", 0],
+      "positive": ["6", 0],
+      "negative": ["7", 0],
+      "latent_image": ["5", 0],
+      "seed": 42,
+      "steps": 20,
+      "cfg": 8,
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 1
+    }
+  },
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": { "title": "Load Checkpoint" },
+    "inputs": {
+      "ckpt_name": "waiIllustriousSDXL_v160.safetensors"
+    }
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "_meta": { "title": "Empty Latent Image" },
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "_meta": { "title": "CLIP Text Encode (Positive)" },
+    "inputs": {
+      "clip": ["10", 1],
+      "text": "masterpiece, best quality, amazing quality"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "_meta": { "title": "CLIP Text Encode (Negative)" },
+    "inputs": {
+      "clip": ["10", 1],
+      "text": "3d, realistic, render, glossy, shiny skin, heavy shading, gradient, volumetric light, depth of field, blurry, low quality, deformed, extra limbs, bad anatomy, greyscale, black and white"
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "_meta": { "title": "VAE Decode" },
+    "inputs": {
+      "samples": ["3", 0],
+      "vae": ["4", 2]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "_meta": { "title": "Save Image" },
+    "inputs": {
+      "filename_prefix": "JinerBot",
+      "images": ["8", 0]
+    }
+  },
+  "10": {
+    "class_type": "LoraLoader",
+    "_meta": { "title": "LoRA Loader (LuJiajing Style)" },
+    "inputs": {
+      "model": ["28", 0],
+      "clip": ["28", 1],
+      "lora_name": "LuJiajing-style.safetensors",
+      "strength_model": 0.7,
+      "strength_clip": 0.7
+    }
+  },
+  "28": {
+    "class_type": "LoraLoader",
+    "_meta": { "title": "LoRA Loader (Almondnuts Style)" },
+    "inputs": {
+      "model": ["4", 0],
+      "clip": ["4", 1],
+      "lora_name": "Almondnuts_style_Illustrious.safetensors",
+      "strength_model": 0.7,
+      "strength_clip": 0.7
+    }
+  }
+}
